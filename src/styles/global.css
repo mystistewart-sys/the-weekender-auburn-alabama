@@ -1,43 +1,48 @@
 /* Direction A — "Porch Light". Palette is provisional; re-sample from photos. */
 :root {
-  --linen: #f6f1e7;
-  --sand: #ede4d3;
-  --paper: #fbf8f2;
-  --ink: #2a2a22;
-  --olive: #2f3326;
-  --muted: #615b4d;
-  --line: #ddd2be;
-  --accent: #9c4a2a;       /* terracotta — buttons, links */
-  --accent-ink: #fff;
-  --brass: #a8875a;       /* decorative only */
-  --brass-text: #6e5530;  /* AA on linen/sand/paper */
+  /* Brand palette (approved) */
+  --cream: #f5f0e6;
+  --navy: #192b44;
+  --terracotta: #bd7047;   /* logo, rules, ornaments, large type only */
+  --taupe: #c7b69f;
 
-  --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Derived (AA-safe) */
+  --sand: #ebe3d4;          /* alt section bg — cream deepened toward taupe */
+  --paper: #faf7f1;
+  --ink: #192b44;
+  --muted: #5f564a;
+  --line: #ddd2bf;
+  --accent: #a65a33;        /* terracotta deepened: white text 5.1:1 */
+  --accent-ink: #ffffff;
+  --accent-text: #9c522c;   /* terracotta for small text on cream/sand ≥4.5:1 */
+  --accent-on-navy: #d99a73;/* terracotta lifted for navy bg 6:1 */
+
+  --serif: 'EB Garamond Variable', Garamond, Georgia, serif;
+  --sans: 'Jost Variable', 'Futura', 'Avenir Next', system-ui, sans-serif;
 
   --wrap: 72rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --space: clamp(4rem, 10vw, 7.5rem);
-  --radius: 4px;
+  --radius: 3px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  margin: 0; background: var(--linen); color: var(--ink);
-  font: 400 1.0625rem/1.65 var(--sans);
+  margin: 0; background: var(--cream); color: var(--ink);
+  font: 400 1.0625rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-underline-offset: .2em; }
-a:hover { color: var(--olive); }
+a:hover { color: var(--navy); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; color: var(--olive); margin: 0 0 .6em; font-optical-sizing: auto; }
-h1 { font-size: clamp(2.5rem, 7vw, 4.75rem); letter-spacing: -.015em; }
-h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.01em; }
-h3 { font-size: 1.4rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 450; line-height: 1.1; color: var(--navy); margin: 0 0 .6em; }
+h1 { font-size: clamp(2.6rem, 7.5vw, 5rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(2.1rem, 4.8vw, 3.25rem); letter-spacing: -.005em; }
+h3 { font-size: 1.5rem; }
 p { margin: 0 0 1em; }
 ul { padding-left: 1.2em; }
 
@@ -46,8 +51,8 @@ ul { padding-left: 1.2em; }
 .section.alt { background: var(--sand); }
 .section.paper { background: var(--paper); }
 .eyebrow {
-  font: 600 .75rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase;
-  color: var(--brass-text); margin: 0 0 1.1rem; display: flex; align-items: center; gap: .75rem;
+  font: 500 .78rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase;
+  color: var(--accent-text); margin: 0 0 1.1rem; display: flex; align-items: center; gap: .75rem;
 }
 .eyebrow::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
 .lede { font-size: 1.2rem; color: var(--muted); max-width: 40rem; }
@@ -58,17 +63,17 @@ ul { padding-left: 1.2em; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 3rem; padding: .8rem 1.6rem; border-radius: var(--radius);
-  font: 600 .95rem/1 var(--sans); letter-spacing: .02em; text-decoration: none;
+  font: 500 .9rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
   border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
   transition: background .2s, color .2s, border-color .2s;
 }
-.btn:hover { background: var(--olive); border-color: var(--olive); color: #fff; }
-.btn.ghost { background: transparent; color: var(--olive); border-color: var(--olive); }
-.btn.ghost:hover { background: var(--olive); color: #fff; }
-.btn.light { background: var(--linen); color: var(--olive); border-color: var(--linen); }
+.btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn.ghost { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn.ghost:hover { background: var(--navy); color: #fff; }
+.btn.light { background: var(--cream); color: var(--navy); border-color: var(--cream); }
 .btn.light:hover { background: transparent; color: #fff; border-color: #fff; }
 .btn.outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.8); }
-.btn.outline-light:hover { background: #fff; color: var(--olive); }
+.btn.outline-light:hover { background: #fff; color: var(--navy); }
 .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* Grids */
@@ -83,7 +88,7 @@ ul { padding-left: 1.2em; }
 
 .ticks { list-style: none; padding: 0; margin: 0; }
 .ticks li { position: relative; padding: .55rem 0 .55rem 1.6rem; border-bottom: 1px solid var(--line); }
-.ticks li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--brass); }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--terracotta); }
 
 /* Placeholder marker — impossible to miss */
 mark.ph { background: #fff2b3; color: #6b4e00; outline: 1px dashed #c69500; border-radius: 2px; padding: 0 .2em; font-style: normal; }
@@ -92,3 +97,9 @@ mark.ph { background: #fff2b3; color: #6b4e00; outline: 1px dashed #c69500; bord
 
 /* Leave room for the sticky mobile bar */
 @media (max-width: 47.99rem) { body { padding-bottom: 4.75rem; } }
+
+/* Booking buttons sit side by side on phones */
+@media (max-width: 30rem) {
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .btn { padding-inline: .5rem; font-size: .8rem; letter-spacing: .07em; }
+}

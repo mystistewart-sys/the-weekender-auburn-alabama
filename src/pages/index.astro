@@ -7,163 +7,179 @@ import Gallery from '../components/Gallery.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import BookButtons from '../components/BookButtons.astro';
 import StickyBar from '../components/StickyBar.astro';
+import Logo from '../components/Logo.astro';
 import { getImage } from 'astro:assets';
-import { section, item, links, plain, isPlaceholder, reportPlaceholders, type Section as S } from '../lib/content';
+import { section, items, list, paras, notes, quotes, kv, dots, md, plain, links, isPlaceholder } from '../lib/content';
 import { photos } from '../lib/images';
 
-const who = section("Who it's for", 'Who its for', 'Who');
+const who = section("Who it's for");
 const highlights = section('Highlights');
-const layout = section('The layout', 'Layout');
+const layout = section('The layout');
 const amenities = section('Amenities');
 const location = section('Location');
 const area = section('Area guide');
-const game = section('Game days', 'Game days and big weekends');
+const game = section('Game days & big weekends', 'Game days');
 const rules = section('House rules');
 const reviews = section('Reviews');
-const managed = section('Managed by Magnolia Linen Co', 'Managed by');
-const faq = section('FAQ', 'Frequently asked questions');
+const managed = section('Managed by Magnolia Linen Co.', 'Managed by');
+const faq = section('FAQ');
 
-const ph = (label: string) => `<p><mark class="ph">[${label} — missing from content.md]</mark></p>`;
-const intro = (s?: S) => (s?.intro ? s.introHtml : undefined);
+const amenityList = paras(amenities).flatMap(dots);
+const locRows = list(location).map((l) => { const i = l.indexOf(': '); return i === -1 ? [l, ''] : [l.slice(0, i), l.slice(i + 2)]; });
 
 // ---------- SEO ----------
 const title = 'The Weekender Auburn | 2BR Townhome 0.7 Mi to Jordan-Hare Stadium';
-const subhead = item(section('Hero'), 'Subhead')?.body ?? '';
-const desc = plain(subhead);
-const description = desc.length > 158 ? desc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : desc;
+const description = plain(kv(section('Hero'), 'Subhead'));
 
-const listLines = (txt = '') => txt.split('\n').filter((l) => /^\s*[-*]\s+/.test(l)).map((l) => plain(l.replace(/^\s*[-*]\s+/, '')));
-const amenityNames = [amenities?.intro, ...(amenities?.items.map((i) => i.body) ?? [])].flatMap(listLines).filter((a) => a && !isPlaceholder(a));
+const amenityNames = amenityList.map(plain).filter(Boolean);
 const sameAs = [links.airbnb, links.vrbo].filter((u) => !isPlaceholder(u));
 const imgs = await Promise.all(photos.slice(0, 12).map(async (p) => new URL((await getImage({ src: p.src, width: 1200, format: 'jpeg' })).src, Astro.site).href));
-
-const rental = {
-  '@context': 'https://schema.org',
-  '@type': 'VacationRental',
-  name: 'The Weekender Auburn',
-  description: description || undefined,
-  url: new URL('/', Astro.site).href,
-  ...(imgs.length && { image: imgs }),
-  address: { '@type': 'PostalAddress', addressLocality: 'Auburn', addressRegion: 'AL', addressCountry: 'US' },
-  ...(sameAs.length && { sameAs }),
-  containsPlace: {
-    '@type': 'Accommodation',
-    additionalType: 'EntirePlace',
-    numberOfBedrooms: 2,
-    numberOfFullBathrooms: 2,
-    numberOfPartialBathrooms: 1,
-    occupancy: { '@type': 'QuantitativeValue', value: 6 },
-    ...(amenityNames.length && { amenityFeature: amenityNames.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })) }),
-  },
-  ...(amenityNames.length && { amenityFeature: amenityNames.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })) }),
+const features = amenityNames.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true }));
+const counts = {
   numberOfBedrooms: 2,
   numberOfFullBathrooms: 2,
   numberOfPartialBathrooms: 1,
   occupancy: { '@type': 'QuantitativeValue', value: 6 },
 };
-const faqItems = (faq?.items ?? []).filter((q) => !isPlaceholder(q.title) && !isPlaceholder(q.body));
+const rental = {
+  '@context': 'https://schema.org',
+  '@type': 'VacationRental',
+  name: 'The Weekender Auburn',
+  description,
+  url: new URL('/', Astro.site).href,
+  image: imgs.length ? imgs : [new URL('/og-default.jpg', Astro.site).href],
+  address: { '@type': 'PostalAddress', addressLocality: 'Auburn', addressRegion: 'AL', addressCountry: 'US' },
+  sameAs,
+  ...counts,
+  amenityFeature: features,
+  containsPlace: { '@type': 'Accommodation', additionalType: 'EntirePlace', ...counts, amenityFeature: features },
+  checkinTime: '16:00',
+  checkoutTime: '10:00',
+  petsAllowed: false,
+  smokingAllowed: false,
+};
+const faqLd = items(faq)
+  .map((q) => ({ q: plain(q.title), a: plain(q.body) }))
+  .filter((x) => x.q && x.a);
 const jsonLd: object[] = [rental];
-if (faqItems.length) jsonLd.push({
+if (faqLd.length) jsonLd.push({
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faqItems.map((q) => ({ '@type': 'Question', name: plain(q.title), acceptedAnswer: { '@type': 'Answer', text: plain(q.body) } })),
+  mainEntity: faqLd.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
 });
 
-reportPlaceholders();
 ---
-<Base title={title} description={description || 'The Weekender Auburn'} jsonLd={jsonLd}>
+<Base title={title} description={description} jsonLd={jsonLd}>
   <Header />
   <main>
     <Hero />
 
-    <Section id="who" eyebrow="Made for your weekend" title={who?.title ?? "Who it's for"} intro={intro(who)}>
+    <Section id="who" eyebrow="Made for your weekend" title={who?.title ?? "Who it's for"}>
       <div class="grid four">
-        {(who?.items.length ? who.items : []).map((c) => (
-          <article class="card who"><h3 set:html={c.titleHtml} /><div set:html={c.html} /></article>
+        {items(who).map((c) => (
+          <article class="card who"><h3 set:html={md(c.title)} /><p set:html={md(c.body)} /></article>
         ))}
-        {!who && <Fragment set:html={ph("Who it's for")} />}
       </div>
     </Section>
 
     <Section id="highlights" tone="alt" eyebrow="Why guests choose it" title={highlights?.title ?? 'Highlights'}>
-      <div class="highlights" set:html={highlights ? highlights.introHtml + highlights.items.map((i) => `<h3>${i.titleHtml}</h3>${i.html}`).join('') : ph('Highlights')} />
+      <ul class="highlights">{list(highlights).map((h) => <li set:html={md(h)} />)}</ul>
     </Section>
 
-    <Section id="layout" eyebrow="Floor by floor" title={layout?.title ?? 'The layout'} intro={intro(layout)}>
+    <Section id="layout" eyebrow="Floor by floor" title={layout?.title ?? 'The layout'}>
       <ol class="floors">
-        {(layout?.items ?? []).map((f, n) => (
-          <li><span class="num">0{n + 1}</span><h3 set:html={f.titleHtml} /><div class="prose" set:html={f.html} /></li>
-        ))}
+        {items(layout).map((f, n) => {
+          const parts = dots(f.body!);
+          return (
+            <li>
+              <span class="num">0{n + 1}</span>
+              <h3 set:html={md(f.title)} />
+              {parts.length > 1
+                ? <ul class="rooms">{parts.map((p) => <li set:html={md(p)} />)}</ul>
+                : <p set:html={md(f.body)} />}
+            </li>
+          );
+        })}
       </ol>
-      {!layout && <Fragment set:html={ph('The layout')} />}
     </Section>
 
     <Section id="gallery" tone="paper" eyebrow="Room by room" title="Photo gallery">
       <Gallery />
     </Section>
 
-    <Section id="amenities" tone="alt" eyebrow="Everything you'll need" title={amenities?.title ?? 'Amenities'} intro={intro(amenities)}>
-      <div class="grid three">
-        {(amenities?.items ?? []).map((g) => <div class="amen"><h3 set:html={g.titleHtml} /><div set:html={g.html} /></div>)}
-      </div>
-      {!amenities && <Fragment set:html={ph('Amenities')} />}
+    <Section id="amenities" tone="alt" eyebrow="Everything you'll need" title={amenities?.title ?? 'Amenities'}>
+      <ul class="amen">{amenityList.map((a) => <li set:html={md(a)} />)}</ul>
+      {notes(amenities).map((n) => <p class="note" set:html={md(n)} />)}
     </Section>
 
     <Section id="location" eyebrow="Where you'll be" title={location?.title ?? 'Location'}>
       <div class="loc">
-        <div class="distances" set:html={location ? location.introHtml + location.items.map((i) => `<h3>${i.titleHtml}</h3>${i.html}`).join('') : ph('Location')} />
+        <div>
+          <dl class="distances">
+            {locRows.map(([place, dist]) => <div><dt set:html={md(place)} /><dd set:html={md(dist)} /></div>)}
+          </dl>
+          {paras(location).map((p) => <p set:html={md(p)} />)}
+          {notes(location).map((n) => <p class="note" set:html={md(n)} />)}
+        </div>
         <MapEmbed />
       </div>
     </Section>
 
-    <Section id="area" tone="paper" eyebrow="Our local picks" title={area?.title ?? 'Area guide'} intro={intro(area)}>
+    <Section id="area" tone="paper" eyebrow="Our local picks" title={area?.title ?? 'Area guide'}>
       <div class="grid three">
-        {(area?.items ?? []).map((g) => <article class="card guide"><h3 set:html={g.titleHtml} /><div set:html={g.html} /></article>)}
+        {items(area).map((g) => <article class="card guide"><h3 set:html={md(g.title)} /><p set:html={md(g.body)} /></article>)}
       </div>
-      {!area && <Fragment set:html={ph('Area guide')} />}
+      {notes(area).map((n) => <p class="note" set:html={md(n)} />)}
     </Section>
 
     <section id="game-days" class="section game" aria-labelledby="game-days-h">
       <div class="wrap game-inner">
         <p class="eyebrow">Saturdays &amp; big weekends</p>
         <h2 id="game-days-h">{game?.title ?? 'Game days & big weekends'}</h2>
-        <div class="prose" set:html={game ? game.introHtml + game.items.map((i) => `<h3>${i.titleHtml}</h3>${i.html}`).join('') : ph('Game days')} />
+        <div class="prose">
+          {paras(game).map((p) => <p set:html={md(p)} />)}
+          {notes(game).map((n) => <p class="note" set:html={md(n)} />)}
+        </div>
         <BookButtons variant="hero" />
       </div>
     </section>
 
     <Section id="rules" eyebrow="Good to know" title={rules?.title ?? 'House rules'}>
-      <div class="rules prose" set:html={rules ? rules.introHtml + rules.items.map((i) => `<h3>${i.titleHtml}</h3>${i.html}`).join('') : ph('House rules')} />
+      <ul class="rules">{list(rules).map((r) => <li set:html={md(r)} />)}</ul>
+      {paras(rules).map((p) => <p class="rules-note" set:html={md(p)} />)}
+      {notes(rules).map((n) => <p class="note" set:html={md(n)} />)}
     </Section>
 
-    <Section id="reviews" tone="alt" eyebrow="In their words" title={reviews?.title ?? 'Reviews'} intro={intro(reviews)}>
-      <div class="grid two">
-        {(reviews?.items ?? []).map((r) => (
-          <figure class="review"><blockquote set:html={r.html} /><figcaption set:html={r.titleHtml} /></figure>
+    <Section id="reviews" tone="alt" eyebrow="In their words" title={reviews?.title ?? 'Reviews'}>
+      <div class="grid three">
+        {quotes(reviews).map((r) => (
+          <figure class="review"><blockquote set:html={md(r.text)} /><figcaption set:html={md(r.body)} /></figure>
         ))}
+        {notes(reviews).map((n) => <figure class="review pending"><p class="note" set:html={md(n)} /></figure>)}
       </div>
-      {!reviews?.items.length && <Fragment set:html={ph('Reviews — paste verbatim guest reviews')} />}
     </Section>
 
     <section id="managed" class="section managed" aria-labelledby="managed-h">
       <div class="wrap managed-inner">
         <p class="eyebrow">Cared for locally</p>
         <h2 id="managed-h">{managed?.title ?? 'Managed by Magnolia Linen Co.'}</h2>
-        <div class="prose" set:html={managed ? managed.introHtml + managed.items.map((i) => `<h3>${i.titleHtml}</h3>${i.html}`).join('') : ph('Managed by Magnolia Linen Co.')} />
+        <div class="prose">
+          {paras(managed).map((p) => <p set:html={md(p)} />)}
+          {notes(managed).map((n) => <p class="note" set:html={md(n)} />)}
+        </div>
       </div>
     </section>
 
-    <Section id="faq" eyebrow="Questions" title={faq?.title ?? 'FAQ'} intro={intro(faq)}>
+    <Section id="faq" eyebrow="Questions" title={faq?.title ?? 'FAQ'}>
       <div class="faq">
-        {(faq?.items ?? []).map((q) => (
-          <details><summary set:html={q.titleHtml} /><div class="prose" set:html={q.html} /></details>
+        {items(faq).map((q) => (
+          <details><summary set:html={md(q.title)} /><p set:html={md(q.body)} /></details>
         ))}
       </div>
-      {!faq && <Fragment set:html={ph('FAQ')} />}
     </Section>
 
     <section class="section closing">
       <div class="wrap closing-inner">
-        <h2>Book your weekend</h2>
+        <Logo variant="full" class="closing-logo" />
         <BookButtons />
       </div>
     </section>
@@ -171,7 +187,7 @@ reportPlaceholders();
 
   <footer class="foot">
     <div class="wrap foot-inner">
-      <div class="mark"><span>The Weekender</span><small>AUBURN, ALABAMA</small></div>
+      <Logo variant="word" tone="light" class="foot-logo" />
       <p class="disclaimer">A privately owned vacation rental. Not affiliated with, sponsored by, or endorsed by Auburn University.</p>
     </div>
   </footer>
@@ -179,72 +195,85 @@ reportPlaceholders();
 </Base>
 
 <style>
-  .who h3 { font-size: 1.5rem; }
-  .who { border-top: 3px solid var(--brass); }
+  .who { border-top: 2px solid var(--terracotta); }
+  .who h3 { font-size: 1.65rem; }
+  .who p { margin: 0; color: var(--muted); }
 
-  .highlights :global(ul) { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-  .highlights :global(li) { font: 400 1.25rem/1.4 var(--serif); color: var(--olive); padding: 1.1rem 0 1.1rem 2.25rem; border-bottom: 1px solid var(--line); position: relative; }
-  .highlights :global(li)::before { content: '✦'; position: absolute; left: 0; color: var(--brass); font-size: .95rem; top: 1.35rem; }
+  .highlights { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .highlights li { font: 450 1.3rem/1.4 var(--serif); color: var(--navy); padding: 1.1rem 0 1.1rem 2.4rem; border-bottom: 1px solid var(--line); position: relative; }
+  .highlights li::before { content: ''; position: absolute; left: 0; top: 1.55rem; width: 1.1rem; height: .7rem;
+    border: 1.5px solid var(--terracotta); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 
   .floors { list-style: none; padding: 0; margin: 0; }
-  .floors li { display: grid; gap: .25rem 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
-  .floors li:last-child { border-bottom: 1px solid var(--line); }
-  @media (min-width: 48rem) { .floors li { grid-template-columns: 4rem 16rem 1fr; align-items: baseline; } }
-  .num { font: 400 1rem/1 var(--serif); color: var(--brass-text); }
-  .floors h3 { margin: 0; }
+  .floors > li { display: grid; gap: .35rem 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+  .floors > li:last-child { border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .floors > li { grid-template-columns: 4rem 14rem 1fr; align-items: baseline; } }
+  .num { font: 500 .85rem/1 var(--sans); letter-spacing: .2em; color: var(--accent-text); }
+  .floors h3 { margin: 0; font-size: 1.75rem; }
+  .floors p { margin: 0; font-size: 1.1rem; }
+  .rooms { list-style: none; padding: 0; margin: 0; }
+  .rooms li { padding: .35rem 0; font-size: 1.1rem; }
+  .rooms li + li { border-top: 1px dashed var(--line); }
 
-  .amen h3 { font-size: 1.2rem; padding-bottom: .6rem; border-bottom: 1px solid var(--olive); }
-  .amen :global(ul) { list-style: none; padding: 0; margin: 0; }
-  .amen :global(li) { padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: .98rem; }
+  .amen { list-style: none; padding: 0; margin: 0; columns: 3 14rem; column-gap: 2.5rem; }
+  .amen li { break-inside: avoid; padding: .65rem 0 .65rem 1.4rem; border-bottom: 1px solid var(--line); position: relative; }
+  .amen li::before { content: ''; position: absolute; left: 0; top: 1.25rem; width: .45rem; height: .45rem; border-radius: 50%; background: var(--terracotta); }
+
+  .note { margin-top: 1.25rem; font-size: .95rem; }
 
   .loc { display: grid; gap: 2.5rem; }
   @media (min-width: 56rem) { .loc { grid-template-columns: 1fr 1.25fr; align-items: start; } }
-  .distances :global(ul) { list-style: none; padding: 0; margin: 1.25rem 0 0; }
-  .distances :global(li) { padding: .8rem 0; border-bottom: 1px solid var(--line); }
-  .distances :global(strong) { color: var(--olive); }
+  .distances { margin: 0; }
+  .distances div { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  .distances div:first-child { border-top: 1px solid var(--navy); }
+  .distances dt { color: var(--ink); }
+  .distances dd { margin: 0; font: 500 .95rem/1.7 var(--sans); color: var(--accent-text); white-space: nowrap; letter-spacing: .03em; }
 
-  .guide h3 { font-size: 1.3rem; }
-  .guide :global(ul) { padding-left: 1.1em; margin: 0; }
-  .guide :global(li) { margin-bottom: .45rem; }
+  .guide h3 { font-size: 1.4rem; }
+  .guide p { margin: 0; color: var(--muted); }
 
-  .game { background: var(--olive); color: rgba(255,255,255,.9); }
-  .game h2, .game :global(h3) { color: #fff; }
-  .game .eyebrow { color: #d6bd93; }
-  .game :global(a:not(.btn)) { color: #f0d9b5; }
-  .game-inner .prose { margin-bottom: 2rem; font-size: 1.1rem; }
+  .game { background: var(--navy); color: rgba(255,255,255,.88); position: relative; overflow: hidden; }
+  .game h2 { color: var(--cream); }
+  .game .eyebrow { color: var(--accent-on-navy); }
+  .game-inner { position: relative; z-index: 1; }
+  .game-inner .prose { margin-bottom: 2rem; font-size: 1.15rem; }
+  .game::after { content: ''; position: absolute; right: -6rem; bottom: -14rem; width: 34rem; aspect-ratio: 1.15;
+    border: 2px solid rgba(217,154,115,.25); border-bottom: 0; border-radius: 50% 50% 0 0 / 60% 60% 0 0; }
 
-  .rules :global(ul) { list-style: none; padding: 0; columns: 2 18rem; column-gap: 3rem; }
-  .rules :global(li) { break-inside: avoid; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .rules { list-style: none; padding: 0; margin: 0; columns: 2 18rem; column-gap: 3rem; }
+  .rules li { break-inside: avoid; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+  .rules-note { margin-top: 1.5rem; font: italic 450 1.15rem/1.5 var(--serif); color: var(--navy); }
 
   .review { margin: 0; background: var(--paper); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; }
-  .review blockquote { margin: 0 0 1.25rem; font: 400 1.15rem/1.55 var(--serif); color: var(--ink); }
-  .review blockquote::before { content: '“'; display: block; font-size: 3rem; line-height: .6; color: var(--brass); margin-bottom: .5rem; }
-  .review figcaption { font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .review blockquote { margin: 0 0 1.25rem; font: 450 1.35rem/1.45 var(--serif); color: var(--navy); }
+  .review blockquote::before { content: '“'; display: block; font-size: 3.2rem; line-height: .6; color: var(--terracotta); margin-bottom: .4rem; }
+  .review figcaption { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .review.pending { background: transparent; border-style: dashed; justify-content: center; }
+  .review.pending .note { margin: 0; }
 
   .managed { background: var(--paper); border-block: 1px solid var(--line); }
-  .managed-inner { max-width: 48rem; text-align: center; }
+  .managed-inner { max-width: 46rem; text-align: center; }
   .managed .eyebrow { justify-content: center; }
   .managed .eyebrow::before { display: none; }
-  .managed .prose { margin-inline: auto; }
+  .managed .prose { margin-inline: auto; font-size: 1.1rem; }
 
-  .faq { max-width: 48rem; }
+  .faq { max-width: 50rem; }
   .faq details { border-bottom: 1px solid var(--line); }
   .faq details:first-child { border-top: 1px solid var(--line); }
-  .faq summary { cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; font: 400 1.2rem/1.35 var(--serif); color: var(--olive); position: relative; }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; font: 450 1.3rem/1.35 var(--serif); color: var(--navy); position: relative; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '+'; position: absolute; right: .25rem; top: 1.1rem; font: 300 1.6rem/1 var(--sans); color: var(--brass); transition: transform .2s; }
+  .faq summary::after { content: '+'; position: absolute; right: .25rem; top: 1.1rem; font: 300 1.6rem/1 var(--sans); color: var(--accent-text); transition: transform .2s; }
   .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq .prose { padding-bottom: 1.25rem; color: var(--muted); }
+  .faq details p { margin: 0; padding-bottom: 1.25rem; color: var(--muted); }
 
-  .closing { text-align: center; padding-block: clamp(3.5rem, 8vw, 5.5rem); }
-  .closing-inner { display: grid; justify-items: center; }
+  .closing { padding-block: clamp(3.5rem, 8vw, 5.5rem); }
+  .closing-inner { display: grid; justify-items: center; gap: 2.25rem; }
+  .closing-inner :global(.closing-logo) { width: min(70vw, 20rem); }
 
-  .foot { background: var(--olive); color: rgba(255,255,255,.75); padding-block: 3rem; }
-  .foot-inner { display: grid; gap: 1.25rem; }
+  .foot { background: var(--navy); color: rgba(255,255,255,.72); padding-block: 3rem; }
+  .foot-inner { display: grid; gap: 1.5rem; }
   @media (min-width: 48rem) { .foot-inner { grid-template-columns: auto 1fr; align-items: end; gap: 3rem; } }
-  .foot .mark { display: grid; color: #fff; }
-  .foot .mark span { font: 400 1.5rem/1 var(--serif); }
-  .foot .mark small { font: 600 .6rem/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; margin-top: .45rem; }
+  .foot-inner :global(.foot-logo) { width: 11rem; }
   .disclaimer { font-size: .8rem; margin: 0; max-width: 34rem; justify-self: end; text-align: right; }
   @media (max-width: 47.99rem) { .disclaimer { justify-self: start; text-align: left; } }
 </style>

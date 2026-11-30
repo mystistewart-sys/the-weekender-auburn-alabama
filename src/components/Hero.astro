@@ -1,37 +1,45 @@
 ---
 import { Picture } from 'astro:assets';
 import BookButtons from './BookButtons.astro';
-import { section, item, md } from '../lib/content';
+import { section, kv, list, md } from '../lib/content';
 import { hero } from '../lib/images';
 
 const s = section('Hero');
-const headline = item(s, 'Headline')?.body ?? s?.intro.split('\n')[0] ?? '[Headline]';
-const subhead = item(s, 'Subhead')?.body ?? '[Subhead]';
-// Optional "### Facts" list under Hero renders as a chip row (e.g. distance · baths · sleeps).
-const facts = (item(s, 'Facts')?.body ?? '').split('\n').map((l) => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean);
+const headline = kv(s, 'Headline') ?? '[Headline]';
+const subhead = kv(s, 'Subhead') ?? '[Subhead]';
+// Both differentiators, verbatim from Highlights: walkability + a private bath per bedroom.
+const hl = list(section('Highlights'));
+const proof = [hl.find((h) => /^walk/i.test(h)), hl.find((h) => /en-suite|private bath/i.test(h))].filter(Boolean) as string[];
 ---
-<section class="hero" id="top">
-  {hero
-    ? <Picture src={hero.src} alt={hero.alt} widths={[640, 960, 1280, 1920, 2400]} sizes="100vw"
-        formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="bg" />
-    : <div class="bg fallback" role="img" aria-label="[Hero photo — add images/hero.jpg]"></div>}
+<section class:list={['hero', { 'no-photo': !hero }]} id="top">
+  {hero && <Picture src={hero.src} alt={hero.alt} widths={[640, 960, 1280, 1920, 2400]} sizes="100vw"
+      formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="bg" />}
   <div class="scrim"></div>
   <div class="wrap inner" id="main">
-    <h1 set:html={md(headline, true)} />
-    <p class="sub" set:html={md(subhead, true)} />
-    {facts.length > 0 && <ul class="facts">{facts.map((f) => <li set:html={md(f, true)} />)}</ul>}
+    <h1 set:html={md(headline)} />
+    <p class="sub" set:html={md(subhead)} />
+    {proof.length > 0 && (
+      <ul class="proof">{proof.map((p) => <li set:html={md(p)} />)}</ul>
+    )}
     <BookButtons variant="hero" id="hero-cta" />
   </div>
 </section>
 <style>
-  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--olive); }
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--navy); }
   .hero :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hero :global(img.bg), .hero :global(.bg img) { width: 100%; height: 100%; object-fit: cover; }
-  .fallback { background: linear-gradient(160deg, #6f6a55, var(--olive)); }
-  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,14,.45) 0%, rgba(20,20,14,0) 28%, rgba(20,20,14,.15) 50%, rgba(20,20,14,.78) 100%); }
-  .inner { position: relative; padding-block: 7rem clamp(3rem, 8vw, 5.5rem); width: 100%; }
-  h1 { color: #fff; max-width: 15ch; margin-bottom: .35em; }
-  .sub { font-size: clamp(1.05rem, 2.2vw, 1.3rem); max-width: 36rem; color: rgba(255,255,255,.92); margin-bottom: 1.5rem; }
-  .facts { list-style: none; padding: 0; margin: 0 0 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .facts li { font-size: .82rem; letter-spacing: .03em; padding: .4rem .8rem; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; backdrop-filter: blur(4px); background: rgba(255,255,255,.08); }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,24,38,.5) 0%, rgba(14,24,38,0) 26%, rgba(14,24,38,.2) 48%, rgba(14,24,38,.82) 100%); }
+  .no-photo .scrim { background: radial-gradient(120% 80% at 80% 0%, #24395a 0%, var(--navy) 60%); }
+  .no-photo::after { /* echo of the logo arches while there's no photo */
+    content: ''; position: absolute; right: -8vw; top: 12vh; width: min(70vw, 44rem); aspect-ratio: 1.15;
+    border: 2px solid rgba(217,154,115,.35); border-bottom: 0; border-radius: 50% 50% 0 0 / 60% 60% 0 0; pointer-events: none;
+  }
+  @media (max-width: 47.99rem) { .no-photo::after { display: none; } }
+  .inner { position: relative; z-index: 1; padding-block: 6.5rem clamp(2.5rem, 7vw, 5rem); width: 100%; }
+  h1 { color: #fff; max-width: 14ch; margin-bottom: .3em; font-weight: 450; }
+  .sub { font-size: clamp(1.05rem, 2.1vw, 1.25rem); line-height: 1.6; max-width: 36rem; color: rgba(255,255,255,.92); margin-bottom: 1.25rem; }
+  .proof { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: .45rem; max-width: 36rem; }
+  .proof li { position: relative; padding-left: 1.6rem; font-size: .95rem; letter-spacing: .01em; color: #fff; }
+  .proof li::before { content: ''; position: absolute; left: 0; top: .42em; width: .85rem; height: .55rem;
+    border: 1.5px solid var(--accent-on-navy); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 </style>
