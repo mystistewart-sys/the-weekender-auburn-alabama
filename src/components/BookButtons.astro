@@ -1,0 +1,20 @@
+---
+import { links, isPlaceholder } from '../lib/content';
+interface Props { variant?: 'hero' | 'default' | 'bar'; id?: string }
+const { variant = 'default', id } = Astro.props;
+const a = variant === 'hero' ? 'btn light' : 'btn';
+const v = variant === 'hero' ? 'btn outline-light' : 'btn ghost';
+const href = (u: string) => (isPlaceholder(u) ? '#' : u);
+const missing = (u: string) => (isPlaceholder(u) ? { 'data-missing': u } : {});
+---
+<div class="btn-row" id={id}>
+  <a class={a} href={href(links.airbnb)} target="_blank" rel="noopener" {...missing(links.airbnb)}>Book on Airbnb</a>
+  <a class={v} href={href(links.vrbo)} target="_blank" rel="noopener" {...missing(links.vrbo)}>Book on VRBO</a>
+</div>
+<style>
+  [data-missing] { position: relative; }
+  [data-missing]::after {
+    content: 'URL missing'; position: absolute; top: -0.6rem; right: -0.4rem;
+    font: 600 .6rem/1 var(--sans); background: #fff2b3; color: #6b4e00; padding: .2rem .35rem; border-radius: 2px;
+  }
+</style>

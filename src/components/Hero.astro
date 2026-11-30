@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import BookButtons from './BookButtons.astro';
+import { section, item, md } from '../lib/content';
+import { hero } from '../lib/images';
+
+const s = section('Hero');
+const headline = item(s, 'Headline')?.body ?? s?.intro.split('\n')[0] ?? '[Headline]';
+const subhead = item(s, 'Subhead')?.body ?? '[Subhead]';
+// Optional "### Facts" list under Hero renders as a chip row (e.g. distance · baths · sleeps).
+const facts = (item(s, 'Facts')?.body ?? '').split('\n').map((l) => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean);
+---
+<section class="hero" id="top">
+  {hero
+    ? <Picture src={hero.src} alt={hero.alt} widths={[640, 960, 1280, 1920, 2400]} sizes="100vw"
+        formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="bg" />
+    : <div class="bg fallback" role="img" aria-label="[Hero photo — add images/hero.jpg]"></div>}
+  <div class="scrim"></div>
+  <div class="wrap inner" id="main">
+    <h1 set:html={md(headline, true)} />
+    <p class="sub" set:html={md(subhead, true)} />
+    {facts.length > 0 && <ul class="facts">{facts.map((f) => <li set:html={md(f, true)} />)}</ul>}
+    <BookButtons variant="hero" id="hero-cta" />
+  </div>
+</section>
+<style>
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--olive); }
+  .hero :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero :global(img.bg), .hero :global(.bg img) { width: 100%; height: 100%; object-fit: cover; }
+  .fallback { background: linear-gradient(160deg, #6f6a55, var(--olive)); }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,14,.45) 0%, rgba(20,20,14,0) 28%, rgba(20,20,14,.15) 50%, rgba(20,20,14,.78) 100%); }
+  .inner { position: relative; padding-block: 7rem clamp(3rem, 8vw, 5.5rem); width: 100%; }
+  h1 { color: #fff; max-width: 15ch; margin-bottom: .35em; }
+  .sub { font-size: clamp(1.05rem, 2.2vw, 1.3rem); max-width: 36rem; color: rgba(255,255,255,.92); margin-bottom: 1.5rem; }
+  .facts { list-style: none; padding: 0; margin: 0 0 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .facts li { font-size: .82rem; letter-spacing: .03em; padding: .4rem .8rem; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; backdrop-filter: blur(4px); background: rgba(255,255,255,.08); }
+</style>

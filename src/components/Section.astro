@@ -1,0 +1,16 @@
+---
+/** Shared section shell: eyebrow + heading + optional intro. */
+interface Props { id: string; eyebrow?: string; title: string; intro?: string; tone?: 'alt' | 'paper' | '' }
+const { id, eyebrow, title, intro, tone = '' } = Astro.props;
+---
+<section id={id} class:list={['section', tone]} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={`${id}-h`}>{title}</h2>
+    {intro && <div class="lede prose head-intro" set:html={intro} />}
+    <slot />
+  </div>
+</section>
+<style>
+  .head-intro { margin-bottom: clamp(2rem, 4vw, 3rem); }
+</style>

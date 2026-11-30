@@ -1,0 +1,19 @@
+---
+/**
+ * Neighborhood-level OpenStreetMap embed — no marker, no API key.
+ * Default frame: the area around Jordan-Hare Stadium / downtown Auburn.
+ * Override with `map_bbox: west,south,east,north` in content.md front matter.
+ */
+import { frontmatter } from '../lib/content';
+const bbox = /^-?[\d.]+,-?[\d.]+,-?[\d.]+,-?[\d.]+$/.test(frontmatter.map_bbox ?? '')
+  ? frontmatter.map_bbox : '-85.5060,32.5910,-85.4700,32.6140';
+const src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik`;
+---
+<div class="map">
+  <iframe src={src} title="Map of the neighborhood around The Weekender in Auburn, Alabama" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  <p class="note">Neighborhood view. The exact address is shared after booking.</p>
+</div>
+<style>
+  .map iframe { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--radius); display: block; filter: saturate(.75) sepia(.12); }
+  .note { font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+</style>
