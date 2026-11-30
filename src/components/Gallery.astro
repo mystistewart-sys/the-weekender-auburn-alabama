@@ -2,11 +2,10 @@
 import { Picture, getImage } from 'astro:assets';
 import { byRoom } from '../lib/images';
 
-const order = ['living', 'kitchen', 'dining', 'primary', 'bed', 'bath', 'patio', 'outdoor', 'exterior'];
-const groups = byRoom(order);
+const groups = byRoom();
 // Pre-build a large WebP for the lightbox (only fetched when opened).
 const full = new Map<string, string>();
-for (const [, ps] of groups) for (const p of ps) full.set(p.file, (await getImage({ src: p.src, width: 1800, format: 'webp' })).src);
+for (const [, ps] of groups) for (const p of ps) full.set(p.file, (await getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp' })).src);
 ---
 {groups.length === 0
   ? <p class="empty"><mark class="ph">[Add room-named photos to /images — e.g. kitchen-1.jpg, primary-bath-1.jpg]</mark></p>
@@ -17,7 +16,7 @@ for (const [, ps] of groups) for (const p of ps) full.set(p.file, (await getImag
         {ps.map((p) => (
           <li>
             <button type="button" class="tile" data-full={full.get(p.file)} data-alt={p.alt} aria-label={`Enlarge: ${p.alt}`}>
-              <Picture src={p.src} alt={p.alt} widths={[400, 700, 1000]} sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+              <Picture src={p.src} alt={p.alt} widths={[400, 700, 1000].filter((w) => w <= p.src.width)} sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
                 formats={['webp']} loading="lazy" decoding="async" />
             </button>
           </li>
@@ -36,12 +35,24 @@ for (const [, ps] of groups) for (const p of ps) full.set(p.file, (await getImag
 <style>
   .room + .room { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .room h3 { font-size: 1.15rem; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-size: .8rem; }
-  .tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-  .tiles[data-count='1'] { grid-template-columns: 1fr; }
-  @media (min-width: 48rem) { .tiles li:first-child:not(:only-child) { grid-column: span 2; grid-row: span 2; } }
+  /* Lead photo is large; leftovers in the last row stretch so no room ends on an orphan tile.
+     Phones: 2 columns, lead spans both. Desktop: 3 columns, lead spans 2×2. */
+  .tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem;
+    grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(7.5rem, 26vw, 10rem); }
+  .tiles li:first-child { grid-column: span 2; grid-row: span 2; }
+  .tiles li:last-child:nth-child(even) { grid-column: span 2; }
+  .tiles[data-count='1'] li { grid-row: span 3; }
+  @media (min-width: 48rem) {
+    .tiles { grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(9rem, 15vw, 13.5rem); gap: .6rem; }
+    .tiles li:last-child:nth-child(even) { grid-column: auto; }
+    .tiles li:last-child:nth-child(3n+1):not(:first-child) { grid-column: span 3; }
+    .tiles li:last-child:nth-child(3n+2):not(:nth-child(2)) { grid-column: span 2; }
+    .tiles[data-count='1'] li { grid-column: span 3; grid-row: span 2; }
+  }
   .tile { all: unset; cursor: zoom-in; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: var(--radius); background: var(--sand); }
   .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .tile :global(img) { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s ease; }
+  .tile :global(picture) { display: block; width: 100%; height: 100%; }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .tile:hover :global(img) { transform: scale(1.03); }
   .lightbox { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: rgba(18,18,12,.94); color: #fff; }
   .lightbox::backdrop { background: rgba(0,0,0,.6); }

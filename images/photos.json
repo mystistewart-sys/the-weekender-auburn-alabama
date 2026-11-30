@@ -1,0 +1,62 @@
+{
+  "_readme": "Controls the hero, gallery groups/order, and alt text. Files not listed here are not shown. Unit numbers are blurred in exterior-front-01, exterior-back-01 and exterior-back.",
+  "hero": "living-room-01.jpg",
+  "groups": [
+    {
+      "room": "Living room",
+      "photos": {
+        "living-room-01.jpg": "Living room with a cream sectional sofa, light-blue swivel chairs, and a round burl-wood coffee table",
+        "living-room.jpg": "Living room with sectional sofa, blue swivel chair, and ceiling fan, seen from the entry",
+        "living-room-02.jpg": "Sectional sofa facing a flat-screen TV on a white media console",
+        "living-room-03.jpg": "Open living area looking toward the kitchen island and bar stools"
+      }
+    },
+    {
+      "room": "Kitchen",
+      "photos": {
+        "kitchen.jpg": "Kitchen island with wood bar stools, black countertop, and pendant chandelier",
+        "kitchen-01.jpg": "Kitchen island open to the living room, with stainless refrigerator",
+        "kitchen-02.jpg": "Kitchen sink under a shuttered window, with dishwasher, white cabinets, and gray tile backsplash",
+        "kitchen-03.jpg": "Stainless range, microwave, and refrigerator along white cabinets with black countertops"
+      }
+    },
+    {
+      "room": "Bedrooms",
+      "photos": {
+        "bedroom-01.jpg": "Bedroom with white and navy bedding, shuttered windows, and a pair of upholstered stools",
+        "bedroom-02.jpg": "Navy-and-white bedroom with a coral accent pillow and bright shuttered windows",
+        "bedroom-03.jpg": "Bedroom with white and green bedding, an upholstered bench, and a round mirror",
+        "bedroom-04.jpg": "Green-accented bedroom with the closet door open",
+        "bedroom-closet.jpg": "Closet with built-in shelving and a hanging rod"
+      }
+    },
+    {
+      "room": "Bathrooms",
+      "photos": {
+        "bathroom-01.jpg": "Bathroom vanity with white cabinets, black countertop, and a large mirror",
+        "bathroom-02.jpg": "Bathroom with a tub and shower combination",
+        "bathroom-03.jpg": "White vanity with black countertop beside the toilet",
+        "bathroom-04.jpg": "Pedestal sink and mirror in a bright white bathroom"
+      }
+    },
+    {
+      "room": "Laundry",
+      "photos": {
+        "laundry-area.jpg": "Full-size washer and dryer with a wire shelf above"
+      }
+    },
+    {
+      "room": "Outside",
+      "photos": {
+        "exterior-back-01.jpg": "Covered back patio with two green Adirondack chairs",
+        "exterior-front.jpg": "White-brick townhome row with front lawns and a black iron fence",
+        "exterior-front-01.jpg": "Front entry with a wood door, wreath, and carriage lights",
+        "exterior-back.jpg": "Rear of the townhome row with covered patios and on-site parking",
+        "exterior-aerial.jpg": "Aerial view over the surrounding Auburn neighborhood"
+      }
+    }
+  ],
+  "excluded": {
+    "bedroom-closet-01.jpg": "Near-duplicate of bedroom-closet.jpg"
+  }
+}
