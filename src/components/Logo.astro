@@ -1,16 +1,16 @@
 ---
 /**
  * Brand logo from the traced vector (see LogoDefs).
- * variant "word": "the weekender / AUBURN, ALABAMA" only (header).
- * variant "full": arches + wordmark + base (footer, closing).
+ * variant "word": stacked "the / weekender / AUBURN, ALABAMA" (header, footer).
+ * variant "full": arches + oak + wordmark + base (closing).
  * tone "light" flips to cream + lifted terracotta for dark backgrounds.
  */
 interface Props { variant?: 'word' | 'full'; tone?: 'color' | 'light'; class?: string }
 const { variant = 'word', tone = 'color', class: cls } = Astro.props;
-const vb = variant === 'word' ? '245 900 1515 318' : '245 530 1511 939';
+const vb = variant === 'word' ? '440 912 1120 412' : '436 463 1127 1073';
 ---
 <svg class:list={['logo', `logo-${tone}`, cls]} viewBox={vb} role="img" aria-label="The Weekender, Auburn, Alabama">
-  <use href="#logo-art" />
+  {variant === 'word' ? <g clip-path="url(#logo-word-clip)"><use href="#logo-art" /></g> : <use href="#logo-art" />}
 </svg>
 <style>
   .logo { display: block; height: auto; overflow: hidden; }
