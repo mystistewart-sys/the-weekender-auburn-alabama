@@ -50,7 +50,7 @@ dryer in the hall
 **Bedroom and laundry** — In-unit washer and dryer · Hangers · Bed linens · Extra pillows and blankets · Room-darkening shades · Clothing storage
 **Entertainment** — TV
 **Heating and cooling** — Air conditioning · Ceiling fan · Central heating
-**Home safety** — Exterior security cameras on property (Ring Doorbell Front and back doors) · Smoke alarm · Carbon monoxide alarm · Fire extinguisher
+**Home safety** — Smoke alarm · Carbon monoxide alarm · Fire extinguisher
 **Internet and office** — Wifi
 **Kitchen and dining** — Refrigerator · Microwave · Cooking basics (Pots and pans, oil, salt and pepper) · Dishes and silverware (Plates, bowls, cups, cutlery, and other utensils) · Freezer · Dishwasher · Stove · Oven · Drip coffee maker · Wine glasses · Baking sheet · Coffee
 **Outdoor** — Covered patio · Outdoor furniture
