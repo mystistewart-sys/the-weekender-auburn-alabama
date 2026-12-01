@@ -12,7 +12,7 @@ const hl = list(section('Highlights'));
 const proof = [hl.find((h) => /^walk/i.test(h)), hl.find((h) => /en-suite|private bath/i.test(h))].filter(Boolean) as string[];
 ---
 <section class:list={['hero', { 'no-photo': !hero }]} id="top">
-  {hero && <Picture src={hero.src} alt={hero.alt} widths={[640, 960, 1280, 1920, 2400].filter((w) => w < hero.src.width).concat(hero.src.width)} sizes="100vw"
+  {hero && <Picture src={hero.src} alt={hero.alt} widths={[640, 960, 1280, 1920, 2400].filter((w) => w < hero.src.width).concat(hero.src.width)} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
       formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="bg" />}
   <div class="scrim"></div>
   <div class="wrap inner" id="main">
@@ -43,7 +43,7 @@ const proof = [hl.find((h) => /^walk/i.test(h)), hl.find((h) => /en-suite|privat
     border: 2px solid rgba(217,154,115,.35); border-bottom: 0; border-radius: 50% 50% 0 0 / 60% 60% 0 0; pointer-events: none;
   }
   @media (max-width: 47.99rem) { .no-photo::after { display: none; } }
-  .inner { position: relative; z-index: 1; padding-block: 6.5rem clamp(2.5rem, 7vw, 5rem); width: 100%; }
+  .inner { position: relative; z-index: 1; padding-block: clamp(10rem, 30vw, 12rem) clamp(2.5rem, 7vw, 5rem); width: 100%; }
   h1 { text-shadow: 0 1px 18px rgba(10,18,30,.35); color: #fff; max-width: 14ch; margin-bottom: .3em; font-weight: 450; }
   .sub { font-size: clamp(1.05rem, 2.1vw, 1.25rem); line-height: 1.6; max-width: 36rem; color: rgba(255,255,255,.92); margin-bottom: 1.25rem; }
   .proof { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: .45rem; max-width: 36rem; }

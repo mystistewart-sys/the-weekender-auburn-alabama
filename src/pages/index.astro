@@ -8,7 +8,8 @@ import MapEmbed from '../components/MapEmbed.astro';
 import BookButtons from '../components/BookButtons.astro';
 import StickyBar from '../components/StickyBar.astro';
 import Logo from '../components/Logo.astro';
-import { getImage } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
+import floorPlan from '../../images/floor-plan.png';
 import { section, items, list, paras, notes, quotes, kv, dots, md, plain, links, isPlaceholder } from '../lib/content';
 import { photos } from '../lib/images';
 
@@ -32,6 +33,7 @@ const split = (l: string) => { const m = l.match(/^\*\*(.+?)\*\*\s*[—–-]\s*(
 const eats = list(area).map(split);
 const events = list(game).map(split);
 const gameParas = paras(game);
+const floorPlanFull = (await getImage({ src: floorPlan, width: 2000, format: 'webp' })).src;
 const locRows = list(location).map((l) => { const i = l.indexOf(': '); return i === -1 ? [l, ''] : [l.slice(0, i), l.slice(i + 2)]; });
 
 // ---------- SEO ----------
@@ -93,6 +95,7 @@ if (faqLd.length) jsonLd.push({
     </Section>
 
     <Section id="layout" eyebrow="Floor by floor" title={layout?.title ?? 'The layout'}>
+      <div class="layout-grid">
       <ol class="floors">
         {items(layout).map((f, n) => {
           const parts = dots(f.body!);
@@ -107,6 +110,13 @@ if (faqLd.length) jsonLd.push({
           );
         })}
       </ol>
+      <figure class="plan">
+        <a href={floorPlanFull} target="_blank" rel="noopener" aria-label="Open the floor plan full size">
+          <Picture src={floorPlan} alt="Floor plan. First floor: covered patio, kitchen, dining area, living room, and half bath. Second floor: primary bedroom and second bedroom, each with a bath and walk-in closet, off a central hall." widths={[480, 800, 1200]} sizes="(min-width: 64rem) 40vw, 100vw" formats={['webp']} loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Floor plan, not to scale. Tap to enlarge.</figcaption>
+      </figure>
+      </div>
     </Section>
 
     <Section id="gallery" tone="paper" eyebrow="Room by room" title="Photo gallery">
@@ -206,17 +216,12 @@ if (faqLd.length) jsonLd.push({
       </div>
     </Section>
 
-    <section class="section closing">
-      <div class="wrap closing-inner">
-        <Logo variant="full" class="closing-logo" />
-        <BookButtons />
-      </div>
-    </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-inner">
-      <Logo variant="word" tone="light" class="foot-logo" />
+      <Logo variant="full" tone="light" class="foot-logo" />
+      <BookButtons variant="hero" />
       <p class="disclaimer">A privately owned vacation rental. Not affiliated with, sponsored by, or endorsed by Auburn University.</p>
     </div>
   </footer>
@@ -233,6 +238,12 @@ if (faqLd.length) jsonLd.push({
   .highlights li::before { content: ''; position: absolute; left: 0; top: 1.55rem; width: 1.1rem; height: .7rem;
     border: 1.5px solid var(--terracotta); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 
+  .layout-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 64rem) { .layout-grid { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 4rem; } .layout-grid .floors > li { grid-template-columns: 3.5rem 1fr; } .layout-grid .floors > li > :not(.num) { grid-column: 2; } }
+  .plan { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.75rem); }
+  .plan a { display: block; cursor: zoom-in; }
+  .plan :global(img) { width: 100%; height: auto; display: block; }
+  .plan figcaption { margin-top: .75rem; font-size: .85rem; color: var(--muted); text-align: center; }
   .floors { list-style: none; padding: 0; margin: 0; }
   .floors > li { display: grid; gap: .35rem 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
   .floors > li:last-child { border-bottom: 1px solid var(--line); }
@@ -316,14 +327,9 @@ if (faqLd.length) jsonLd.push({
   .faq details[open] summary::after { transform: rotate(45deg); }
   .faq details p { margin: 0; padding-bottom: 1.25rem; color: var(--muted); }
 
-  .closing { padding-block: clamp(3.5rem, 8vw, 5.5rem); }
-  .closing-inner { display: grid; justify-items: center; gap: 2.25rem; }
-  .closing-inner :global(.closing-logo) { width: min(70vw, 20rem); }
 
-  .foot { background: var(--navy); color: rgba(255,255,255,.72); padding-block: 3rem; }
-  .foot-inner { display: grid; gap: 1.5rem; }
-  @media (min-width: 48rem) { .foot-inner { grid-template-columns: auto 1fr; align-items: end; gap: 3rem; } }
-  .foot-inner :global(.foot-logo) { width: 11rem; }
-  .disclaimer { font-size: .8rem; margin: 0; max-width: 34rem; justify-self: end; text-align: right; }
-  @media (max-width: 47.99rem) { .disclaimer { justify-self: start; text-align: left; } }
+  .foot { background: var(--navy); color: rgba(255,255,255,.72); padding-block: clamp(3.5rem, 8vw, 5rem) 3rem; }
+  .foot-inner { display: grid; justify-items: center; text-align: center; gap: 2rem; }
+  .foot-inner :global(.foot-logo) { width: min(60vw, 15rem); }
+  .foot-inner .disclaimer { max-width: 34rem; font-size: .85rem; margin: 0; }
 </style>

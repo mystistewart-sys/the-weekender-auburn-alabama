@@ -1,62 +1,65 @@
 {
-  "_readme": "Controls the hero, gallery groups/order, and alt text. Files not listed here are not shown. Unit numbers are blurred in exterior-front-01, exterior-back-01 and exterior-back.",
-  "hero": "living-room-01.jpg",
+  "_readme": "Controls the hero, gallery groups/order, and alt text. Files not listed here are not shown. Unit and parking numbers are blurred in exterior-front, exterior-parking, exterior-patio and exterior-entry.",
+  "hero": "living-room-02.jpg",
   "groups": [
     {
       "room": "Living room",
       "photos": {
-        "living-room-01.jpg": "Living room with a cream sectional sofa, light-blue swivel chairs, and a round burl-wood coffee table",
-        "living-room.jpg": "Living room with sectional sofa, blue swivel chair, and ceiling fan, seen from the entry",
-        "living-room-02.jpg": "Sectional sofa facing a flat-screen TV on a white media console",
-        "living-room-03.jpg": "Open living area looking toward the kitchen island and bar stools"
+        "living-room-02.jpg": "Living room with a cream sectional, light-blue swivel chair, burl-wood coffee table, and shuttered windows",
+        "living-room-01.jpg": "Sectional sofa and swivel chairs facing a flat-screen TV on a white media console",
+        "living-room-03.jpg": "Cream sectional with blue and patterned pillows beneath two framed prints",
+        "living-room-04.jpg": "Open living area looking toward the kitchen island and dining chandelier",
+        "living-room-05.jpg": "Kitchen island with bar stools, open to the living room"
       }
     },
     {
       "room": "Kitchen",
       "photos": {
-        "kitchen.jpg": "Kitchen island with wood bar stools, black countertop, and pendant chandelier",
-        "kitchen-01.jpg": "Kitchen island open to the living room, with stainless refrigerator",
-        "kitchen-02.jpg": "Kitchen sink under a shuttered window, with dishwasher, white cabinets, and gray tile backsplash",
-        "kitchen-03.jpg": "Stainless range, microwave, and refrigerator along white cabinets with black countertops"
+        "kitchen-03.jpg": "Kitchen island with wood bar stools, black countertop, and chandelier",
+        "kitchen-01.jpg": "Kitchen sink under a shuttered window, with dishwasher, white cabinets, and gray tile backsplash",
+        "kitchen-02.jpg": "Stainless range, microwave, and refrigerator along white cabinets with black countertops"
       }
     },
     {
-      "room": "Bedrooms",
+      "room": "Primary bedroom",
       "photos": {
-        "bedroom-01.jpg": "Bedroom with white and navy bedding, shuttered windows, and a pair of upholstered stools",
-        "bedroom-02.jpg": "Navy-and-white bedroom with a coral accent pillow and bright shuttered windows",
-        "bedroom-03.jpg": "Bedroom with white and green bedding, an upholstered bench, and a round mirror",
-        "bedroom-04.jpg": "Green-accented bedroom with the closet door open",
-        "bedroom-closet.jpg": "Closet with built-in shelving and a hanging rod"
+        "primary-bedroom-01.jpg": "Primary bedroom with white and green bedding, an upholstered bench, and shuttered windows",
+        "primary-bedroom-02.jpg": "Primary bedroom with a green throw and white paneled doors",
+        "primary-bath-01.jpg": "Primary bath vanity with white cabinets, black countertop, and a large mirror",
+        "primary-bath-02.jpg": "Primary bath with a tub and shower combination"
       }
     },
     {
-      "room": "Bathrooms",
+      "room": "Guest bedroom",
       "photos": {
-        "bathroom-01.jpg": "Bathroom vanity with white cabinets, black countertop, and a large mirror",
-        "bathroom-02.jpg": "Bathroom with a tub and shower combination",
-        "bathroom-03.jpg": "White vanity with black countertop beside the toilet",
-        "bathroom-04.jpg": "Pedestal sink and mirror in a bright white bathroom"
+        "guest-bedroom-01.jpg": "Guest bedroom with navy and white bedding, a pair of upholstered stools, and bright shuttered windows",
+        "guest-bedroom-02.jpg": "Guest bedroom with a coral accent pillow and navy throw",
+        "guest-bath.jpg": "Guest bath vanity with white cabinets and black countertop"
       }
     },
     {
-      "room": "Laundry",
+      "room": "Walk-in closets",
       "photos": {
-        "laundry-area.jpg": "Full-size washer and dryer with a wire shelf above"
+        "walk-in-closet-01.jpg": "Walk-in closet with built-in shelving and hanging rods",
+        "walk-in-closet-02.jpg": "Walk-in closet with shelves, a hanging rod, and a shuttered window"
+      }
+    },
+    {
+      "room": "Powder room & laundry",
+      "photos": {
+        "powder-room.jpg": "Downstairs powder room with a pedestal sink and mirror",
+        "laundry.jpg": "Full-size washer and dryer with a wire shelf above"
       }
     },
     {
       "room": "Outside",
       "photos": {
-        "exterior-back-01.jpg": "Covered back patio with two green Adirondack chairs",
-        "exterior-front.jpg": "White-brick townhome row with front lawns and a black iron fence",
-        "exterior-front-01.jpg": "Front entry with a wood door, wreath, and carriage lights",
-        "exterior-back.jpg": "Rear of the townhome row with covered patios and on-site parking",
+        "exterior-front.jpg": "White-brick townhome row with front lawns, black iron fence, and metal-roof porticos",
+        "exterior-entry.jpg": "Front entry with a brown door, wreath, and carriage lights",
+        "exterior-patio.jpg": "Covered back patio with two green rocking chairs and a wood bench",
+        "exterior-parking.jpg": "Rear of the townhome row with covered patios and on-site parking",
         "exterior-aerial.jpg": "Aerial view over the surrounding Auburn neighborhood"
       }
     }
-  ],
-  "excluded": {
-    "bedroom-closet-01.jpg": "Near-duplicate of bedroom-closet.jpg"
-  }
+  ]
 }

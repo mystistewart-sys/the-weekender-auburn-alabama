@@ -7,8 +7,8 @@ const nav = [
 ---
 <header class="hdr">
   <div class="wrap bar">
-    <a href="#top" class="mark" aria-label="The Weekender, Auburn, Alabama — back to top">
-      <Logo variant="word" tone="light" />
+    <a href="#top" class="mark" aria-label="The Weekender, Auburn, Alabama. Back to top">
+      <Logo variant="full" tone="light" />
     </a>
     <details class="menu">
       <summary aria-label="Menu"><span></span><span></span></summary>
@@ -20,12 +20,12 @@ const nav = [
 </header>
 <style>
   .hdr { position: absolute; inset: 0 0 auto; z-index: 20; color: #fff; }
-  .bar { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
-  .mark { display: block; width: clamp(9.5rem, 32vw, 12.5rem); filter: drop-shadow(0 1px 8px rgba(10,18,30,.35)); }
+  .bar { display: flex; align-items: flex-start; justify-content: space-between; padding-block: 1.25rem; }
+  .mark { display: block; width: clamp(6.25rem, 22vw, 8.5rem); filter: drop-shadow(0 1px 8px rgba(10,18,30,.35)); }
   .menu summary { list-style: none; cursor: pointer; width: 2.75rem; height: 2.75rem; display: grid; place-content: center; gap: .4rem; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu summary span { display: block; width: 1.5rem; height: 1.5px; background: currentColor; }
-  .menu nav { position: absolute; right: var(--gutter); top: 4.5rem; background: var(--paper); border: 1px solid var(--line);
+  .menu nav { position: absolute; right: var(--gutter); top: 4.25rem; background: var(--paper); border: 1px solid var(--line);
     border-radius: var(--radius); padding: .5rem; display: grid; min-width: 12rem; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
   .menu nav a { color: var(--navy); text-decoration: none; padding: .75rem 1rem; font-size: .95rem; }
   .menu nav a:hover { background: var(--sand); }
