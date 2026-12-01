@@ -25,13 +25,15 @@ const managed = section('Managed by Magnolia Linen Co.', 'Managed by');
 const faq = section('FAQ');
 
 const amenityList = paras(amenities).flatMap(dots);
+// Full list, grouped by category (from the Airbnb listing). Falls back to the summary line if absent.
+const amenityGroups = items(amenities).map((it) => ({ title: it.title!, list: (it.body ?? '').split(/\s+·\s+/).filter(Boolean) }));
 const locRows = list(location).map((l) => { const i = l.indexOf(': '); return i === -1 ? [l, ''] : [l.slice(0, i), l.slice(i + 2)]; });
 
 // ---------- SEO ----------
 const title = 'The Weekender Auburn | 2BR Townhome 0.7 Mi to Jordan-Hare Stadium';
 const description = plain(kv(section('Hero'), 'Subhead'));
 
-const amenityNames = amenityList.map(plain).filter(Boolean);
+const amenityNames = [...new Set((amenityGroups.length ? amenityGroups.flatMap((g) => g.list) : amenityList).map(plain).filter(Boolean))];
 const sameAs = [links.airbnb, links.vrbo].filter((u) => !isPlaceholder(u));
 const imgs = await Promise.all(photos.slice(0, 12).map(async (p) => new URL((await getImage({ src: p.src, width: 1200, format: 'jpeg' })).src, Astro.site).href));
 const features = amenityNames.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true }));
@@ -107,7 +109,16 @@ if (faqLd.length) jsonLd.push({
     </Section>
 
     <Section id="amenities" tone="alt" eyebrow="Everything you'll need" title={amenities?.title ?? 'Amenities'}>
-      <ul class="amen">{amenityList.map((a) => <li set:html={md(a)} />)}</ul>
+      {amenityGroups.length ? (
+        <div class="amen-groups">
+          {amenityGroups.map((g) => (
+            <div class="amen-group">
+              <h3>{g.title}</h3>
+              <ul class="amen">{g.list.map((a) => <li set:html={md(a)} />)}</ul>
+            </div>
+          ))}
+        </div>
+      ) : <ul class="amen">{amenityList.map((a) => <li set:html={md(a)} />)}</ul>}
       {notes(amenities).map((n) => <p class="note" set:html={md(n)} />)}
     </Section>
 
@@ -215,7 +226,16 @@ if (faqLd.length) jsonLd.push({
   .rooms li { padding: .35rem 0; font-size: 1.1rem; }
   .rooms li + li { border-top: 1px dashed var(--line); }
 
-  .amen { list-style: none; padding: 0; margin: 0; columns: 3 14rem; column-gap: 2.5rem; }
+  .amen { list-style: none; padding: 0; margin: 0; }
+  .amen-groups { columns: 3 16rem; column-gap: 2.5rem; }
+  .amen-group { break-inside: avoid; margin-bottom: 2rem; }
+  @media (max-width: 47.99rem) {
+    .amen-groups .amen { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+    .amen-groups .amen li { padding-block: .5rem; font-size: .95rem; }
+    .amen-groups .amen li::before { top: 1.05rem; }
+    .amen-group { margin-bottom: 1.5rem; }
+  }
+  .amen-group h3 { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .25rem; }
   .amen li { break-inside: avoid; padding: .65rem 0 .65rem 1.4rem; border-bottom: 1px solid var(--line); position: relative; }
   .amen li::before { content: ''; position: absolute; left: 0; top: 1.25rem; width: .45rem; height: .45rem; border-radius: 50%; background: var(--terracotta); }
 

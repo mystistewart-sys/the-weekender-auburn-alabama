@@ -49,7 +49,16 @@ Air conditioning · Wi-Fi · TV · Full kitchen with dishwasher · Washer &
 dryer · Private patio · Free on-site parking · Linens and towels
 provided · Starter supply of paper goods and soaps · Hair dryer and
 shampoo in both full baths · Smoke and CO detectors · Fire extinguisher
-[VA: add remaining items from Airbnb's full 39-amenity list]
+
+**Bathroom** — Bathtub · Hair dryer · Shampoo · Conditioner · Body soap · Hot water · Shower gel
+**Bedroom and laundry** — Washer · Dryer – In unit · Hangers · Bed linens · Extra pillows and blankets · Room-darkening shades · Clothing storage
+**Entertainment** — TV
+**Heating and cooling** — Air conditioning · Ceiling fan · Central heating
+**Home safety** — Exterior security cameras on property (Ring Doorbell Front and back doors) · Smoke alarm · Carbon monoxide alarm · Fire extinguisher
+**Internet and office** — Wifi
+**Kitchen and dining** — Kitchen · Refrigerator · Microwave · Cooking basics (Pots and pans, oil, salt and pepper) · Dishes and silverware (Plates, bowls, cups, cutlery, and other utensils) · Freezer · Dishwasher · Stove · Oven · Coffee maker: drip coffee maker · Wine glasses · Baking sheet · Coffee
+**Outdoor** — Patio or balcony · Outdoor furniture
+**Parking and facilities** — Free parking on premises
 
 ## Location
 - Toomer's Corner: 0.6 mi
