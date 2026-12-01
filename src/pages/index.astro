@@ -33,6 +33,7 @@ const split = (l: string) => { const m = l.match(/^\*\*(.+?)\*\*\s*[—–-]\s*(
 const eats = list(area).map(split);
 const events = list(game).map(split);
 const gameParas = paras(game);
+const tagline = kv(section('Name'), 'Tagline');
 const floorPlanFull = (await getImage({ src: floorPlan, width: 2000, format: 'webp' })).src;
 const locRows = list(location).map((l) => { const i = l.indexOf(': '); return i === -1 ? [l, ''] : [l.slice(0, i), l.slice(i + 2)]; });
 
@@ -221,6 +222,7 @@ if (faqLd.length) jsonLd.push({
   <footer class="foot">
     <div class="wrap foot-inner">
       <Logo variant="full" tone="light" class="foot-logo" />
+      {tagline && <p class="tagline" set:html={md(tagline)} />}
       <BookButtons variant="hero" />
       <p class="disclaimer">A privately owned vacation rental. Not affiliated with, sponsored by, or endorsed by Auburn University.</p>
     </div>
@@ -331,5 +333,6 @@ if (faqLd.length) jsonLd.push({
   .foot { background: var(--navy); color: rgba(255,255,255,.72); padding-block: clamp(3.5rem, 8vw, 5rem) 3rem; }
   .foot-inner { display: grid; justify-items: center; text-align: center; gap: 2rem; }
   .foot-inner :global(.foot-logo) { width: min(60vw, 15rem); }
+  .tagline { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; color: var(--cream); margin: -.5rem 0 0; max-width: 22ch; }
   .foot-inner .disclaimer { max-width: 34rem; font-size: .85rem; margin: 0; }
 </style>

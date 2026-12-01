@@ -21,7 +21,7 @@ export type TokType = 'item' | 'list' | 'note' | 'quote' | 'para' | 'kv';
 export interface Tok { type: TokType; text: string; title?: string; key?: string; body?: string }
 export interface Sec { title: string; toks: Tok[] }
 
-const KV_KEYS = ['Headline', 'Subhead', 'Airbnb', 'VRBO'];
+const KV_KEYS = ['Headline', 'Subhead', 'Tagline', 'Airbnb', 'VRBO'];
 const kvRe = new RegExp(`^(${KV_KEYS.join('|')}):\\s*`);
 const depth = (s: string) => (s.match(/\[/g)?.length ?? 0) - (s.match(/\]/g)?.length ?? 0);
 

@@ -4,9 +4,10 @@ VRBO: https://www.vrbo.com/5453527
 
 ## Name
 The Weekender, Auburn, Alabama
+Tagline: Come for the weekend. Stay for the memories.
 
 ## Hero
-Headline: Come for the weekend. Stay for the memories.
+Headline: Seven-tenths of a mile from kickoff.
 Subhead: The Weekender is a newly refreshed 2-bedroom, 2.5-bath townhome
 in Auburn. Walk to Jordan-Hare, Neville Arena, and Toomer's Corner, then
 come home to a private suite of your own. Sleeps 6.
