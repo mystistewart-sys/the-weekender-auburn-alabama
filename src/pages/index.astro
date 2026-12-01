@@ -27,6 +27,11 @@ const faq = section('FAQ');
 const amenityList = paras(amenities).flatMap(dots);
 // Full list, grouped by category (from the Airbnb listing). Falls back to the summary line if absent.
 const amenityGroups = items(amenities).map((it) => ({ title: it.title!, list: (it.body ?? '').split(/\s+·\s+/).filter(Boolean) }));
+// "**Title** — body" list lines (eat & drink picks, event dates).
+const split = (l: string) => { const m = l.match(/^\*\*(.+?)\*\*\s*[—–-]\s*(.*)$/); return m ? { t: m[1], b: m[2] } : { t: '', b: l }; };
+const eats = list(area).map(split);
+const events = list(game).map(split);
+const gameParas = paras(game);
 const locRows = list(location).map((l) => { const i = l.indexOf(': '); return i === -1 ? [l, ''] : [l.slice(0, i), l.slice(i + 2)]; });
 
 // ---------- SEO ----------
@@ -139,6 +144,12 @@ if (faqLd.length) jsonLd.push({
       <div class="grid three">
         {items(area).map((g) => <article class="card guide"><h3 set:html={md(g.title)} /><p set:html={md(g.body)} /></article>)}
       </div>
+      {eats.length > 0 && (
+        <div class="eats">
+          <h3>Where to eat &amp; drink</h3>
+          <ul>{eats.map((e) => <li><strong set:html={md(e.t)} /> <span set:html={md(e.b)} /></li>)}</ul>
+        </div>
+      )}
       {notes(area).map((n) => <p class="note" set:html={md(n)} />)}
     </Section>
 
@@ -147,9 +158,16 @@ if (faqLd.length) jsonLd.push({
         <p class="eyebrow">Saturdays &amp; big weekends</p>
         <h2 id="game-days-h">{game?.title ?? 'Game days & big weekends'}</h2>
         <div class="prose">
-          {paras(game).map((p) => <p set:html={md(p)} />)}
+          {(events.length ? gameParas.slice(0, 1) : gameParas).map((p) => <p set:html={md(p)} />)}
           {notes(game).map((n) => <p class="note" set:html={md(n)} />)}
         </div>
+        {events.length > 0 && (
+          <>
+            <h3 class="cal-h">Coming up in Auburn</h3>
+            <ol class="cal">{events.map((e) => <li><span class="when" set:html={md(e.t)} /><span class="what" set:html={md(e.b)} /></li>)}</ol>
+            {gameParas.slice(1).map((p) => <p class="cal-note" set:html={md(p)} />)}
+          </>
+        )}
         <BookButtons variant="hero" />
       </div>
     </section>
@@ -250,12 +268,24 @@ if (faqLd.length) jsonLd.push({
   .distances dd { margin: 0; font: 500 .95rem/1.7 var(--sans); color: var(--accent-text); white-space: nowrap; letter-spacing: .03em; }
 
   .guide h3 { font-size: 1.4rem; }
+  .eats { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .eats h3 { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .eats ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .eats li { padding: .9rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .eats strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; color: var(--ink); display: block; }
   .guide p { margin: 0; color: var(--muted); }
 
   .game { background: var(--navy); color: rgba(255,255,255,.88); position: relative; overflow: hidden; }
   .game h2 { color: var(--cream); }
   .game .eyebrow { color: var(--accent-on-navy); }
   .game-inner { position: relative; z-index: 1; }
+  .cal-h { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-on-navy); margin: 0 0 .5rem; }
+  .cal { list-style: none; padding: 0; margin: 0 0 1rem; max-width: 46rem; }
+  .cal li { display: grid; grid-template-columns: minmax(7.5rem, 11rem) 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .cal .when { font-family: var(--serif); font-size: 1.15rem; color: var(--cream); }
+  .cal .what { color: rgba(255,255,255,.88); }
+  .cal-note { font-size: .9rem; color: rgba(255,255,255,.7); margin: 0 0 2rem; }
+  @media (max-width: 30rem) { .cal li { grid-template-columns: 1fr; gap: .15rem; } }
   .game-inner .prose { margin-bottom: 2rem; font-size: 1.15rem; }
   .game::after { content: ''; position: absolute; right: -6rem; bottom: -14rem; width: 34rem; aspect-ratio: 1.15;
     border: 2px solid rgba(217,154,115,.25); border-bottom: 0; border-radius: 50% 50% 0 0 / 60% 60% 0 0; }

@@ -67,8 +67,8 @@ shampoo in both full baths · Smoke and CO detectors · Fire extinguisher
 - Publix: 0.8 mi
 - Plainsman Park: 0.9 mi
 - Robert Trent Jones Golf Trail (Grand National): ~15 min drive
-- Auburn University Regional Airport: [X min]
-- Atlanta airport (ATL): [X hr]
+- Auburn University Regional Airport: ~10 min drive
+- Atlanta airport (ATL): ~1 hr 45 min drive
 
 ## Area guide
 **Downtown Auburn & Toomer's Corner** — The heart of town, a short walk
@@ -83,13 +83,28 @@ south of town.
 **Downtown Opelika** — Restaurants and shops a few minutes east.
 **Grand National** — Two championship courses on the Robert Trent Jones
 Trail, about 15 minutes away.
-[Add 3–5 of YOUR favorite restaurants and coffee spots]
+- **Acre** — Upscale Southern cooking, two blocks from Toomer's Corner. Book ahead on big weekends.
+- **The Hound** — Family-owned spot for over-the-top American classics, bourbon, and craft beer, just behind downtown.
+- **Ariccia Cucina** — Italian dining at The Hotel at Auburn University.
+- **Ross House Coffee** — A local-favorite coffee shop on North Ross Street, with outdoor seating.
+- **Auburn Oil Co. Booksellers** — A downtown bookstore with a coffee bar in the back.
 
 ## Game days & big weekends
 Football weekends, graduation, and Family Weekend book first. Check dates
 on Airbnb or VRBO as soon as the schedule is out. From The Weekender it's
 an easy walk to the stadium — leave the car parked.
-[Parking spaces: X · Game-weekend minimum stay: X nights]
+
+- **Dec 12, 2026** — Fall commencement
+- **Jan 9, 2027** — Basketball: Georgia at Neville Arena
+- **Jan 16, 2027** — Basketball: Ole Miss at Neville Arena
+- **Mar 6, 2027** — Basketball: Alabama at Neville Arena
+- **April 2027** — A-Day spring game (date TBA)
+- **Apr 30 – May 3, 2027** — Spring commencement (schedule TBA)
+- **Sept 4, 2027** — Football home opener: Middle Tennessee
+- **Sept 18, 2027** — Football: Austin Peay
+- **Fall 2027** — SEC home games vs. Alabama, Georgia, Oklahoma, South Carolina, and Texas A&M (dates TBA)
+
+Dates come from published schedules and can change. Confirm before you book.
 
 ## House rules
 - Check-in after 4:00 PM · Check-out by 10:00 AM
@@ -103,16 +118,13 @@ Families welcome — note the patio may need supervision for little ones.
 
 ## Reviews
 "Great location with a great setup!" — Rose C., October 2026 (VRBO)
-[Mary Kane R., November 2026 (VRBO) — paste a short excerpt about the
-home being quiet, clean, and walkable. Leave out her game-weekend
-pricing comment.]
-[Airbnb review — paste reviewer first name, month/year, short excerpt]
+"This newer rental was wonderful: very clean, all-new appliances and amenities, great location, and well-stocked. We were curious if it would be loud due to the location, but it was quiet and we slept great! This rental is within walking distance to the stadium and campus in general, and we always enjoy walking on the weekends we are in Auburn. … The special touches (themed cups) and extras were so nice. THANK YOU!" — Mary Kane R., November 2026 (VRBO)
+"This place is PERFECT! One of the best Airbnb I've stayed in! Super clean, all new and fresh furnishings and linens. Highly recommend" — Sherri, Vail, Colorado, October 2026 (Airbnb)
 
 ## Managed by Magnolia Linen Co.
 The Weekender is cared for by Magnolia Linen Co., a local Auburn
-short-term rental management company led by Superhost Emily, with
-[416+] guest reviews and a [4.92] average rating across their homes.
-[VA: verify numbers quarterly · pending Magnolia's OK]
+short-term rental management company led by Emily Barronton, with
+416+ guest reviews and a 4.92 average rating across their homes.
 
 ## FAQ
 **How far is it to Jordan-Hare Stadium?** 0.7 miles — an easy walk.
