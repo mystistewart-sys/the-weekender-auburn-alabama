@@ -21,7 +21,7 @@ const proof = [hl.find((h) => /^walk/i.test(h)), hl.find((h) => /en-suite|privat
     {proof.length > 0 && (
       <ul class="proof">{proof.map((p) => <li set:html={md(p)} />)}</ul>
     )}
-    <BookButtons variant="hero" id="hero-cta" />
+    <BookButtons variant="hero" id="hero-cta" placement="hero" />
   </div>
 </section>
 <style>

@@ -1,16 +1,25 @@
 ---
 import { links, isPlaceholder } from '../lib/content';
-interface Props { variant?: 'hero' | 'default' | 'bar'; id?: string }
-const { variant = 'default', id } = Astro.props;
+interface Props { variant?: 'hero' | 'default' | 'bar'; id?: string; placement?: string }
+const { variant = 'default', id, placement = variant } = Astro.props;
 const a = variant === 'hero' ? 'btn light' : 'btn';
 const v = variant === 'hero' ? 'btn outline-light' : 'btn ghost';
 const href = (u: string) => (isPlaceholder(u) ? '#' : u);
 const missing = (u: string) => (isPlaceholder(u) ? { 'data-missing': u } : {});
 ---
 <div class="btn-row" id={id}>
-  <a class={a} href={href(links.airbnb)} target="_blank" rel="noopener" {...missing(links.airbnb)}>Book on Airbnb</a>
-  <a class={v} href={href(links.vrbo)} target="_blank" rel="noopener" {...missing(links.vrbo)}>Book on VRBO</a>
+  <a class={a} href={href(links.airbnb)} target="_blank" rel="noopener" data-book="airbnb" data-placement={placement} {...missing(links.airbnb)}>Book on Airbnb</a>
+  <a class={v} href={href(links.vrbo)} target="_blank" rel="noopener" data-book="vrbo" data-placement={placement} {...missing(links.vrbo)}>Book on VRBO</a>
 </div>
+<script>
+  // Booking clicks → GTM dataLayer event "book_click" (platform + placement).
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-book]');
+    if (!a) return;
+    const w = window as unknown as { dataLayer?: object[] };
+    (w.dataLayer = w.dataLayer || []).push({ event: 'book_click', platform: a.dataset.book, placement: a.dataset.placement });
+  });
+</script>
 <style>
   [data-missing] { position: relative; }
   [data-missing]::after {

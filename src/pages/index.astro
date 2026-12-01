@@ -179,7 +179,7 @@ if (faqLd.length) jsonLd.push({
             {gameParas.slice(1).map((p) => <p class="cal-note" set:html={md(p)} />)}
           </>
         )}
-        <BookButtons variant="hero" />
+        <BookButtons variant="hero" placement="game-days" />
       </div>
     </section>
 
@@ -223,7 +223,7 @@ if (faqLd.length) jsonLd.push({
     <div class="wrap foot-inner">
       <Logo variant="full" tone="light" class="foot-logo" />
       {tagline && <p class="tagline" set:html={md(tagline)} />}
-      <BookButtons variant="hero" />
+      <BookButtons variant="hero" placement="footer" />
       <p class="disclaimer">A privately owned vacation rental. Not affiliated with, sponsored by, or endorsed by Auburn University.</p>
     </div>
   </footer>
